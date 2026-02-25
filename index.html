@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Teen Patti Win 111</title>
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="manifest" href="data:application/manifest+json,{'name':'TeenPattiWin111','short_name':'TPWin','display':'standalone','start_url':'/','background_color':'#020617','theme_color':'#fbbf24','icons':[{'src':'https://cdn-icons-png.flaticon.com/512/1055/1055823.png','sizes':'512x512','type':'image/png'}]}">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+    <style>
+        body { background: #020617; color: white; font-family: sans-serif; overflow: hidden; }
+        .screen { position: fixed; inset: 0; background: #020617; z-index: 50; display: none; }
+        .active { display: flex; flex-direction: column; }
+        .gold-gradient { background: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .game-grid { height: calc(100vh - 180px); overflow-y: auto; padding-bottom: 100px; }
+        .btn-click:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div id="homeScreen" class="flex flex-col h-screen">
+        <div class="bg-yellow-600 text-black text-[10px] font-bold py-1 overflow-hidden whitespace-nowrap">
+            <marquee>User 98*** won ₹5000 in Color Trading! | Welcome Bonus ₹10 Added! | High Speed Server Active</marquee>
+        </div>
+
+        <div class="p-4 flex justify-between items-center bg-slate-900 border-b border-yellow-600/30">
+            <div id="adminTrigger" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center font-black text-black shadow-lg">TP</div>
+                <h1 class="text-xl font-black italic gold-gradient">WIN 111</h1>
+            </div>
+            <div class="text-right">
+                <div class="bg-slate-800 px-4 py-1 rounded-full border border-yellow-500 text-yellow-500 font-bold">
+                    ₹ <span id="balanceDisplay">0</span>
+                </div>
+                <span class="text-[8px] text-gray-500" id="userId">ID: Loading...</span>
+            </div>
+        </div>
+
+        <div class="game-grid p-4 grid grid-cols-2 gap-4">
+            <div onclick="openGame('Color Trading')" class="col-span-2 bg-gradient-to-r from-green-600 via-purple-600 to-red-600 p-6 rounded-2xl border-2 border-white/20 text-center btn-click shadow-xl">
+                <h2 class="text-2xl font-black italic">COLOR TRADING 🌈</h2>
+                <p class="text-[10px] font-bold mt-1 bg-black/30 inline-block px-2 rounded">LIVE: 2,450 Playing</p>
+            </div>
+
+            <div onclick="openGame('Dragon vs Tiger')" class="bg-gradient-to-br from-red-800 to-black p-5 rounded-2xl border border-red-500/50 text-center btn-click">
+                <h3 class="font-black italic text-lg">DRAGON VS TIGER</h3>
+            </div>
+
+            <div onclick="openGame('Aviator')" class="bg-gradient-to-br from-blue-700 to-black p-5 rounded-2xl border border-blue-500/50 text-center btn-click">
+                <h3 class="font-black italic text-lg">AVIATOR ✈️</h3>
+            </div>
+
+            <div onclick="openGame('Money Coming')" class="bg-gradient-to-br from-purple-800 to-black p-5 rounded-2xl border border-purple-400/50 text-center btn-click">
+                <h3 class="font-black italic text-lg">MONEY COMING</h3>
+            </div>
+
+            <div onclick="openGame('7 Up Down')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">7 UP DOWN</div>
+            <div onclick="openGame('Andar Bahar')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">ANDAR BAHAR</div>
+            <div onclick="openGame('Mines')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">MINES 💣</div>
+            <div onclick="openGame('Car Roulette')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">CAR ROULETTE</div>
+            <div onclick="openGame('Zoo Roulette')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">ZOO ROULETTE</div>
+            <div onclick="openGame('Teen Patti')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">TEEN PATTI</div>
+            <div onclick="openGame('Poker')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">POKER</div>
+            <div onclick="openGame('Ludo')" class="bg-slate-800 p-4 rounded-xl text-center text-xs font-bold border border-white/5">LUDO</div>
+            <div class="col-span-2 text-center text-[10px] text-gray-600">Total 25 Games Active...</div>
+        </div>
+
+        <div class="fixed bottom-0 w-full grid grid-cols-2 bg-slate-900 border-t border-yellow-600/50 h-16">
+            <button onclick="openScreen('chatScreen')" class="font-black text-yellow-500 active:bg-yellow-600 active:text-black">DEPOSIT</button>
+            <button onclick="openScreen('chatScreen')" class="font-black text-green-500 border-l border-white/10 active:bg-green-600 active:text-black">WITHDRAW</button>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen">
+        <div class="p-4 bg-slate-900 flex justify-between items-center border-b border-yellow-600">
+            <span id="gameTitle" class="text-yellow-500 font-black italic">GAME BOARD</span>
+            <button onclick="closeScreens()" class="bg-red-600 px-4 py-1 rounded font-bold text-xs">EXIT</button>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-center p-6 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+            <div class="w-full max-w-sm bg-slate-800/80 p-8 rounded-3xl border-2 border-yellow-500 text-center shadow-2xl">
+                <div id="gameTimer" class="text-5xl font-black mb-4 text-yellow-500">00:45</div>
+                <p class="text-sm text-gray-400 mb-6">PLACE YOUR BETS NOW</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="placeBet('Green')" class="bg-green-600 py-3 rounded-lg font-bold">GREEN</button>
+                    <button onclick="placeBet('Violet')" class="bg-purple-600 py-3 rounded-lg font-bold">VIOLET</button>
+                    <button onclick="placeBet('Red')" class="bg-red-600 py-3 rounded-lg font-bold">RED</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatScreen" class="screen">
+        <div class="p-4 bg-yellow-600 text-black flex justify-between font-black">
+            <span>LIVE SUPPORT</span>
+            <button onclick="closeScreens()" class="bg-black text-white px-3 py-1 rounded">X</button>
+        </div>
+        <div id="chatBox" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2 bg-slate-950"></div>
+        <div class="p-4 bg-slate-900 flex gap-2">
+            <input id="chatInp" type="text" class="flex-1 bg-slate-800 rounded-full px-4 text-sm" placeholder="Send screenshot link...">
+            <button onclick="sendMsg()" class="bg-yellow-600 text-black px-6 py-2 rounded-full font-bold">SEND</button>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="screen">
+        <div class="p-4 bg-red-700 flex justify-between items-center font-bold">
+            <span>ADMIN CONTROL</span>
+            <button onclick="closeScreens()">EXIT</button>
+        </div>
+        <div id="userList" class="flex-1 overflow-y-auto p-4 space-y-2"></div>
+    </div>
+
+    <script>
+        // ফায়ারবেস কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyATxne5IejhbvXQ4nRAI_ggfR1LzSrx1Fo",
+            authDomain: "sasta-bazaar-5a1f6.firebaseapp.com",
+            projectId: "sasta-bazaar-5a1f6",
+            storageBucket: "sasta-bazaar-5a1f6.firebasestorage.app",
+            appId: "1:109171472455:web:e1a20952f4bcb56e0a5962"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let myId = localStorage.getItem('tp_uid') || "U" + Math.floor(1000 + Math.random() * 9000);
+        localStorage.setItem('tp_uid', myId);
+        document.getElementById('userId').innerText = "MY ID: " + myId;
+
+        // ব্যালেন্স রিয়েল-টাইম
+        db.collection('users').doc(myId).onSnapshot(doc => {
+            if (doc.exists) document.getElementById('balanceDisplay').innerText = doc.data().balance;
+            else db.collection('users').doc(myId).set({ balance: 10, id: myId });
+        });
+
+        // স্ক্রিন কন্ট্রোল
+        function openGame(name) {
+            document.getElementById('gameTitle').innerText = name;
+            openScreen('gameScreen');
+        }
+        function openScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminPanel') loadAdminUsers();
+        }
+        function closeScreens() { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); }
+
+        // চ্যাট লজিক
+        async function sendMsg() {
+            let t = document.getElementById('chatInp').value;
+            if(!t) return;
+            await db.collection('chats').add({ uid: myId, text: t, time: Date.now() });
+            document.getElementById('chatInp').value = '';
+        }
+        db.collection('chats').orderBy('time', 'asc').onSnapshot(snap => {
+            let h = '';
+            snap.forEach(d => {
+                const data = d.data();
+                const cls = data.uid === myId ? 'bg-blue-600 self-end' : 'bg-slate-700 self-start';
+                h += `<div class="${cls} p-2 rounded-xl max-w-[80%] text-sm">${data.text}</div>`;
+            });
+            document.getElementById('chatBox').innerHTML = h;
+            document.getElementById('chatBox').scrollTo(0, 9999);
+        });
+
+        // অ্যাডমিন প্যানেল ওপেনিং (লোগোতে ৫ ক্লিক)
+        let clicks = 0;
+        document.getElementById('adminTrigger').onclick = () => {
+            clicks++;
+            if(clicks >= 5) {
+                let p = prompt("Password:");
+                if(p === "787648255") openScreen('adminPanel');
+                clicks = 0;
+            }
+        };
+
+        function loadAdminUsers() {
+            db.collection('users').onSnapshot(snap => {
+                let h = '';
+                snap.forEach(u => {
+                    h += `<div class="bg-slate-800 p-3 rounded flex justify-between items-center border border-white/5">
+                        <span class="text-xs">${u.id} (₹${u.data().balance})</span>
+                        <button onclick="addCash('${u.id}')" class="bg-green-600 px-2 py-1 rounded text-[10px]">+ ADD</button>
+                    </div>`;
+                });
+                document.getElementById('userList').innerHTML = h;
+            });
+        }
+
+        async function addCash(id) {
+            let a = prompt("Amount:");
+            if(a) await db.collection('users').doc(id).update({ balance: firebase.firestore.FieldValue.increment(parseInt(a)) });
+        }
+
+        function placeBet(c) { alert("Bet Placed on " + c); }
+
+        // টাইমার লজিক
+        setInterval(() => {
+            let t = document.getElementById('gameTimer');
+            let time = parseInt(t.innerText.split(':')[1]);
+            if(time <= 0) time = 60;
+            t.innerText = "00:" + (time - 1).toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
